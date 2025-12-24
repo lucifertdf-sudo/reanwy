@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Buat Aca</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: #fff;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.card {
+  background: rgba(0,0,0,0.55);
+  backdrop-filter: blur(10px);
+  padding: 30px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 420px;
+  text-align: center;
+  box-shadow: 0 0 40px rgba(255,255,255,0.08);
+  animation: muncul 1s ease;
+}
+h2, h3 {
+  margin-top: 0;
+  font-weight: 500;
+}
+button {
+  background: linear-gradient(135deg, #ff4d6d, #ff758f);
+  border: none;
+  padding: 13px 26px;
+  border-radius: 40px;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  margin-top: 18px;
+  transition: 0.3s;
+}
+button:hover {
+  transform: scale(1.05);
+}
+.choice {
+  background: rgba(255,255,255,0.08);
+  padding: 14px;
+  border-radius: 16px;
+  margin-top: 14px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.choice:hover {
+  background: rgba(255,255,255,0.18);
+}
+.small {
+  opacity: 0.75;
+  font-size: 13px;
+}
+audio {
+  width: 100%;
+  margin-top: 15px;
+}
+@keyframes muncul {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="card" id="game">
+  <h2>Ca.</h2>
+  <p>Bentar ya.</p>
+  <p class="small">Puter lagunya dulu.</p>
+
+  <audio controls>
+    <source src="aboutyou.mp3" type="audio/mpeg">
+  </audio>
+
+  <button onclick="lanjut()">Gue lanjut</button>
+</div>
+
+<script>
+const game = document.getElementById("game");
+
+function lanjut() {
+  game.innerHTML = `
+    <h3>Tahap 1</h3>
+    <p>Kalo lagi cape sama dunia,<br>apa yang biasanya lo cari?</p>
+    <button onclick="tahap2()">Lanjut</button>
+  `;
+}
+
+function tahap2() {
+  game.innerHTML = `
+    <p>Pilih yang paling deket:</p>
+    <div class="choice" onclick="akhir()">Sendiri</div>
+    <div class="choice" onclick="akhir()">Temen</div>
+    <div class="choice" onclick="akhir()">Seseorang</div>
+  `;
+}
+
+function akhir() {
+  game.innerHTML = `
+    <h2>Aca.</h2>
+    <p>Gua ga jago ngerangkai kata.</p>
+    <p>Tapi kalo lagu ini muter,<br>kepala gua selalu ke situ.</p>
+    <p><b>Ke lo.</b></p>
+    <p class="small">— dari gua</p>
+  `;
+}
+</script>
+
+</body>
+</html>
